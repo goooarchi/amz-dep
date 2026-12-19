@@ -1,0 +1,178 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0b0e17; --panel:#121829; --panel2:#0e1322;
+  --accent:#7c5cff; --accent2:#00e5a0; --danger:#ff4d6d; --gold:#ffc93c;
+  --text:#e8ecf7; --muted:#8b93a7; --border:#232b45;
+}
+body{
+  background:radial-gradient(1200px 600px at 70% -10%, #1b1740 0%, var(--bg) 55%);
+  color:var(--text); font-family:'Segoe UI',Arial,sans-serif; min-height:100vh;
+}
+/* ===== АВТОРИЗАЦИЯ ===== */
+#authScreen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+.auth-box{text-align:center;max-width:760px;width:100%}
+.logo{font-size:44px;font-weight:800;letter-spacing:2px;margin-bottom:30px}
+.logo span{color:var(--accent);text-shadow:0 0 18px rgba(124,92,255,.7)}
+.auth-cards{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.auth-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:16px;
+  padding:26px;width:320px;display:flex;flex-direction:column;gap:12px;text-align:left;
+}
+.auth-card.admin{border-color:rgba(255,201,60,.35)}
+.auth-card h3{font-size:18px}
+.auth-card p{color:var(--muted);font-size:13px;line-height:1.4}
+input,select{
+  background:var(--panel2);border:1px solid var(--border);border-radius:10px;
+  color:var(--text);padding:11px 13px;font-size:15px;outline:none;width:100%;
+}
+input:focus{border-color:var(--accent)}
+.btn{
+  border:none;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:600;
+  cursor:pointer;color:#fff;transition:.15s;
+}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#5a3ff0)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.15)}
+.btn.adminBtn{background:linear-gradient(135deg,#c98a1b,#8a5a00)}
+.btn.cashout{background:linear-gradient(135deg,#00b374,#007a4d)}
+.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn.demo{background:linear-gradient(135deg,#2bb3ff,#0069c0);padding:8px 12px;font-size:13px}
+.btn.hi{background:linear-gradient(135deg,#00b374,#007a4d)}
+.btn.lo{background:linear-gradient(135deg,#ff4d6d,#a01838)}
+.btn.red{background:linear-gradient(135deg,#e0324b,#8f1027)}
+.btn.black{background:linear-gradient(135deg,#3a4460,#1c2233)}
+.btn.green{background:linear-gradient(135deg,#00c26e,#00693c)}
+
+/* ===== ШАПКА ===== */
+header{
+  display:flex;align-items:center;gap:14px;padding:12px 22px;
+  background:rgba(14,19,34,.9);border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:10;flex-wrap:wrap;
+}
+.logo.small{font-size:22px;font-weight:800;letter-spacing:1px}
+.logo.small span{color:var(--accent)}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.balance{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:8px 14px;font-weight:700}
+.balance .infinite{color:var(--gold)}
+.user-badge{color:var(--muted);font-size:13px}
+#blockedBanner{display:none;color:var(--danger);font-weight:700}
+#blockedBanner.show{display:block}
+
+/* ===== НАВИГАЦИЯ ===== */
+nav{display:flex;gap:8px;padding:12px 22px;flex-wrap:wrap}
+.nav-btn{
+  background:var(--panel);border:1px solid var(--border);color:var(--muted);
+  padding:10px 16px;border-radius:10px;cursor:pointer;font-size:14px;transition:.15s;
+}
+.nav-btn:hover{color:var(--text);border-color:var(--accent)}
+.nav-btn.active{background:linear-gradient(135deg,var(--accent),#5a3ff0);color:#fff;border-color:transparent}
+
+/* ===== ПАНЕЛИ ИГР ===== */
+main{padding:10px 22px 40px;max-width:980px;margin:0 auto}
+.panel{display:none;animation:fade .25s}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel h2{margin:14px 0 4px;font-size:24px}
+.hint{color:var(--muted);font-size:13px;margin-bottom:18px}
+.game-grid{display:grid;grid-template-columns:250px 1fr;gap:22px}
+@media(max-width:760px){.game-grid{grid-template-columns:1fr}}
+.controls{
+  background:var(--panel);border:1px solid var(--border);border-radius:14px;
+  padding:16px;display:flex;flex-direction:column;gap:10px;height:fit-content;
+}
+.controls label{color:var(--muted);font-size:13px}
+.stage{
+  background:var(--panel2);border:1px solid var(--border);border-radius:14px;
+  padding:18px;min-height:320px;position:relative;
+}
+.stage.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.status{color:var(--muted);font-size:14px;text-align:center;min-height:20px}
+.big-mult{font-size:44px;font-weight:800;color:var(--accent2);text-align:center;text-shadow:0 0 24px rgba(0,229,160,.45)}
+.big-mult.crashed{color:var(--danger);text-shadow:0 0 24px rgba(255,77,109,.5)}
+canvas{max-width:100%;border-radius:12px}
+.history{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap;min-height:26px}
+.chip{padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;background:var(--panel);border:1px solid var(--border)}
+.chip.win{color:var(--accent2);border-color:rgba(0,229,160,.4)}
+.chip.lose{color:var(--danger);border-color:rgba(255,77,109,.4)}
+.chip.neutral{color:var(--muted)}
+
+/* ===== МОНЕТА ===== */
+.coin-wrap{perspective:800px;padding:20px}
+.coin{width:130px;height:130px;position:relative;transform-style:preserve-3d}
+.coin .face{
+  position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;
+  display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800;
+}
+.coin .front{background:radial-gradient(circle at 35% 30%,#ffe08a,#c9930a 70%);color:#5a3d00;box-shadow:0 0 30px rgba(255,201,60,.5)}
+.coin .back{background:radial-gradient(circle at 35% 30%,#a7b6d4,#56637f 70%);color:#1c2233;transform:rotateY(180deg)}
+
+/* ===== МИНЁР ===== */
+.miner-grid{display:grid;grid-template-columns:repeat(5,58px);gap:8px}
+@media(max-width:560px){.miner-grid{grid-template-columns:repeat(5,50px)}}
+.cell{
+  width:58px;height:58px;border-radius:12px;border:1px solid var(--border);
+  background:linear-gradient(160deg,#1a2140,#12172b);cursor:pointer;font-size:24px;
+  display:flex;align-items:center;justify-content:center;transition:.12s;
+}
+.cell:hover:not(.open){border-color:var(--accent);transform:translateY(-2px)}
+.cell.open{cursor:default}
+.cell.gem{background:linear-gradient(160deg,#00b374,#00694a);border-color:rgba(0,229,160,.5)}
+.cell.bomb{background:linear-gradient(160deg,#ff4d6d,#8f1027);border-color:rgba(255,77,109,.5)}
+.cell.ghost{opacity:.55}
+
+/* ===== КОЛЕСА ===== */
+.wheel-wrap{position:relative;width:260px;height:260px}
+/* стрелка сверху нужна только рулетке; в апгрейдере её прячем */
+.wheel-wrap:has(#upgWheel) .pointer{display:none}
+.pointer{
+  position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:5;
+  width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;
+  border-top:20px solid var(--gold);filter:drop-shadow(0 0 6px rgba(255,201,60,.7));
+}
+#upgWheel,#rouWheel{transition:none}
+
+/* ===== HILO ===== */
+.pcard{
+  width:120px;height:170px;border-radius:14px;background:#fff;color:#111;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  font-size:46px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.5);
+  transition:transform .3s;
+}
+.pcard.empty{background:var(--panel);color:var(--muted);font-size:40px}
+.pcard.red{color:#d61f3e}
+.pcard.flip{transform:rotateY(90deg)}
+.hilo-btns{display:flex;gap:8px}
+.hilo-btns .btn{flex:1}
+#hiloHiM,#hiloLoM{font-size:12px;opacity:.85}
+
+/* ===== АДМИН ===== */
+.admin-block{
+  background:var(--panel);border:1px solid var(--border);border-radius:14px;
+  padding:18px;margin-bottom:16px;
+}
+.admin-block h3{margin-bottom:12px}
+.admin-block input[type=range]{width:100%}
+.admin-row{
+  display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid var(--border);flex-wrap:wrap;
+}
+.admin-row:last-child{border-bottom:none}
+.a-login{font-weight:700;min-width:120px}
+.a-bal{color:var(--accent2);font-weight:700;min-width:90px}
+.a-amount{width:100px;padding:7px 9px}
+.admin-row .btn{padding:8px 13px;font-size:13px}
+.btn.danger{background:linear-gradient(135deg,#ff4d6d,#8f1027)}
+.btn.ok{background:linear-gradient(135deg,#00b374,#007a4d)}
+
+/* ===== TOAST ===== */
+#toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--panel);border:1px solid var(--accent);border-radius:12px;
+  padding:12px 22px;font-size:14px;opacity:0;transition:.3s;z-index:100;max-width:90vw;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.err{border-color:var(--danger)}
+footer{color:var(--muted);text-align:center;padding:20px;font-size:12px}
+
+.chip.red{color:#ff8095;border-color:rgba(224,50,75,.5)}
+.chip.black{color:#aab4cf;border-color:#3a4460}
+.chip.green{color:#5ce6a3;border-color:rgba(0,194,110,.6)}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMZ DEP — Игровая платформа</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ЭКРАН ВХОДА -->
+<div id="authScreen">
+  <div class="auth-box">
+    <div class="logo">AMZ <span>DEP</span></div>
+    <div class="auth-cards">
+      <div class="auth-card">
+        <h3>👤 Войти как гость</h3>
+        <input type="text" id="guestLogin" placeholder="Ваш логин" maxlength="20">
+        <button class="btn primary" onclick="loginGuest()">Войти как гость</button>
+      </div>
+      <div class="auth-card admin">
+        <h3>🛠 Вход администратора</h3>
+        <input type="text" id="adminLogin" placeholder="Логин админа" autocomplete="off">
+        <input type="password" id="adminPass" placeholder="Пароль" autocomplete="off">
+        <button class="btn adminBtn" onclick="loginAdmin()">Войти как администратор</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ПРИЛОЖЕНИЕ -->
+<div id="app" style="display:none">
+  <header>
+    <div class="logo small">AMZ <span>DEP</span></div>
+    <div id="blockedBanner">⛔ Вы заблокированы администратором</div>
+    <div class="header-right">
+      <div class="balance">🪙 <span id="balanceValue">0</span></div>
+      <span id="userBadge" class="user-badge"></span>
+      <button class="btn ghost" onclick="logout()">Выйти</button>
+    </div>
+  </header>
+
+  <nav id="nav">
+    <button class="nav-btn active" data-game="crash">🚀 Краш</button>
+    <button class="nav-btn" data-game="coin">🪙 Монета</button>
+    <button class="nav-btn" data-game="miner">💎 Минёр</button>
+    <button class="nav-btn" data-game="upgrader">🎡 Апгрейдер</button>
+    <button class="nav-btn" data-game="hilo">🃏 Hilo</button>
+    <button class="nav-btn" data-game="roulette">🎰 Рулетка</button>
+    <button class="nav-btn adminOnly" data-game="admin" style="display:none">🛠 Админ</button>
+  </nav>
+
+  <main>
+
+    <!-- КРАШ -->
+    <section id="game-crash" class="panel active">
+      <h2>🚀 Краш</h2>
+      <p class="hint">Ракета летит — коэффициент растёт. Забирайте до краша!</p>
+      <div class="game-grid">
+        <div class="controls">
+          <label>Ставка</label>
+          <input type="number" id="crashBet" value="100" min="1">
+          <button class="btn primary" id="crashStart" onclick="Crash.start()">🚀 Запустить</button>
+          <button class="btn cashout" id="crashCash" onclick="Crash.cashOut()" disabled>💰 Забрать</button>
+        </div>
+        <div class="stage">
+          <div id="crashMult" class="big-mult">1.00x</div>
+          <canvas id="crashCanvas" width="560" height="260"></canvas>
+          <div id="crashStatus" class="status"></div>
+        </div>
+      </div>
+      <div class="history" id="crashHistory"></div>
+    </section>
+
+    <!-- МОНЕТА -->
+    <section id="game-coin" class="panel">
+      <h2>🪙 Монета</h2>
+      <p class="hint">Орёл или решка. При победе можно забрать или продолжить серию — выигрыш удваивается.</p>
+      <div class="game-grid">
+        <div class="controls">
+          <label>Ставка</label>
+          <input type="number" id="coinBet" value="100" min="1">
+          <button class="btn primary" id="coinHeads" onclick="Coin.pick('heads')">Орёл</button>
+          <button class="btn primary" id="coinTails" onclick="Coin.pick('tails')">Решка</button>
+          <button class="btn cashout" id="coinCash" onclick="Coin.cashOut()" disabled>💰 Забрать</button>
+        </div>
+        <div class="stage center">
+          <div class="coin-wrap">
+            <div id="coin" class="coin">
+              <div class="face front">О</div>
+              <div class="face back">Р</div>
+            </div>
+          </div>
+          <div id="coinInfo" class="status">Сделайте ставку и выберите сторону</div>
+        </div>
+      </div>
+      <div class="history" id="coinHistory"></div>
+    </section>
+
+    <!-- МИНЁР -->
+    <section id="game-miner" class="panel">
+      <h2>💎 Минёр</h2>
+      <p class="hint">Открывайте алмазы, избегайте мин. Больше мин — выше коэффициент.</p>
+      <div class="game-grid">
+        <div class="controls">
+          <label>Ставка</label>
+          <input type="number" id="minerBet" value="100" min="1">
+          <label>Мин на поле</label>
+          <select id="minerMines"></select>
+          <button class="btn primary" id="minerStart" onclick="Miner.newRound()">🎮 Играть</button>
+          <button class="btn cashout" id="minerCash" onclick="Miner.cashOut()" disabled>💰 Забрать</button>
+          <div id="minerInfo" class="status"></div>
+        </div>
+        <div class="stage center">
+          <div id="minerGrid" class="miner-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- АПГРЕЙДЕР -->
+    <section id="game-upgrader" class="panel">
+      <h2>🎡 Апгрейдер</h2>
+      <p class="hint">Выберите шанс выигрыша — колесо разделится на зоны WIN и LOSE, множитель изменится автоматически.</p>
+      <div class="game-grid">
+        <div class="controls">
+          <label>Ставка</label>
+          <input type="number" id="upgBet" value="100" min="1">
+          <label>Шанс выигрыша: <span id="upgChanceLbl">50%</span></label>
+          <input type="range" id="upgChance" min="5" max="95" value="50" oninput="Upg.setChance(this.value)">
+          <label>Множитель: <span id="upgMultLbl">1.90x</span></label>
+          <button class="btn primary" id="upgSpin" onclick="Upg.spin()">🎰 Крутить</button>
+          <div id="upgInfo" class="status"></div>
+        </div>
+        <div class="stage center">
+          <div class="wheel-wrap">
+            <div class="pointer"></div>
+            <canvas id="upgWheel" width="260" height="260"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="history" id="upgHistory"></div>
+    </section>
+
+    <!-- HILO -->
+    <section id="game-hilo" class="panel">
+      <h2>🃏 Hilo</h2>
+      <p class="hint">Угадывайте, следующая карта выше или ниже. Копите множитель и забирайте.</p>
+      <div class="game-grid">
+        <div class="controls">
+          <label>Ставка</label>
+          <input type="number" id="hiloBet" value="100" min="1">
+          <button class="btn primary" id="hiloStart" onclick="Hilo.start()">🎮 Раздать</button>
+          <div class="hilo-btns">
+            <button class="btn hi" id="hiloHi" onclick="Hilo.guess('hi')" disabled>⬆ Выше <span id="hiloHiM"></span></button>
+            <button class="btn lo" id="hiloLo" onclick="Hilo.guess('lo')" disabled>⬇ Ниже <span id="hiloLoM"></span></button>
+          </div>
+          <button class="btn cashout" id="hiloCash" onclick="Hilo.cashOut()" disabled>💰 Забрать</button>
+          <div id="hiloInfo" class="status"></div>
+        </div>
+        <div class="stage center">
+          <div id="hiloCard" class="pcard empty">?</div>
+          <div id="hiloMult" class="big-mult" style="font-size:28px">x1.00</div>
+        </div>
+      </div>
+      <div class="history" id="hiloHistory"></div>
+    </section>
+
+    <!-- РУЛЕТКА -->
+    <section id="game-roulette" class="panel">
+      <h2>🎰 Рулетка: красное / чёрное / zero</h2>
+      <p class="hint">15 секторов: 7 красных, 7 чёрных и один зелёный zero. Zero — редкий и самый жирный.</p>
+      <div class="game-grid">
+        <div class="controls">
+          <label>Ставка</label>
+          <input type="number" id="rouBet" value="100" min="1">
+          <div class="rou-btns">
+            <button class="btn red" id="rouRed" onclick="Rou.place('red')">Красное</button>
+            <button class="btn black" id="rouBlack" onclick="Rou.place('black')">Чёрное</button>
+            <button class="btn green" id="rouZero" onclick="Rou.place('zero')">Zero</button>
+          </div>
+          <button class="btn primary" id="rouSpin" onclick="Rou.spin()">🎰 Крутить</button>
+          <div id="rouInfo" class="status"></div>
+        </div>
+        <div class="stage center">
+          <div class="wheel-wrap">
+            <div class="pointer"></div>
+            <canvas id="rouWheel" width="260" height="260"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="history" id="rouHistory"></div>
+    </section>
+
+    <!-- АДМИН -->
+    <section id="game-admin" class="panel">
+      <h2>🛠 Админ-панель</h2>
+      <div class="admin-block">
+        <h3>Настройка RTP</h3>
+        <label>RTP: <span id="rtpLbl">95%</span> (влияет на все игры для новых раундов)</label>
+        <input type="range" id="rtpRange" min="50" max="99" value="95" oninput="setRtp(this.value)">
+      </div>
+      <div class="admin-block">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap">
+        <h3 style="margin:0">Игроки</h3>
+        <button class="btn danger" id="wipeBtn" style="padding:6px 12px; font-size:13px">🧹 Очистить всех</button>
+      </div>
+        <div id="adminUsers"></div>
+      </div>
+      <div class="admin-block">
+        <h3>Баланс администратора</h3>
+        <p>∞ монет. Ставки не списываются — играйте без ограничений.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toast"></div>
+<script src="js/app.js"></script>
+<script src="js/games.js"></script>
+</body>
+</html>
